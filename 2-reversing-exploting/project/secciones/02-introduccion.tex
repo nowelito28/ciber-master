@@ -1,0 +1,50 @@
+\chapter{Introducción a la práctica}
+\label{sec:introduccion}
+\section{Contexto y objetivo}
+La tarea evaluable tiene como objetivo afianzar los conocimientos del módulo mediante cinco ejercicios de reversing y cinco de exploiting. El enunciado original se conserva en \texttt{tarea.pdf} (referencia \ref{ref:enunciado}).
+
+\begin{notaestado}
+Memoria inicializada. Contiene el contexto de la asignatura, los requisitos de la tarea y los apartados preparados para su desarrollo. Todos los ejercicios están pendientes de resolución y de incorporación de evidencias.
+\end{notaestado}
+
+\section{Organización y evaluación}
+Se emplean los identificadores R1--R5 para reversing y E1--E5 para exploiting, respetando el orden de cada bloque del enunciado.
+
+\begingroup
+\setstretch{1.1}
+\noindent\begin{tabularx}{\textwidth}{@{}lXr@{}}
+\toprule
+\textbf{ID} & \textbf{Ejercicio} & \textbf{Puntos} \\
+\midrule
+R1 & Crackme1 & 1 \\
+R2 & Crackme2 & 1 \\
+R3 & Crackme en .NET & 1 \\
+R4 & Ransomware en Atenea & 1,5 \\
+R5 & Malware real en .NET & 1 \\
+\midrule
+E1 & Windows XP con Metasploit & 0,5 \\
+E2 & Windows 2008: Nmap y Metasploit & 1 \\
+E3 & Masscan y Nmap & 1 \\
+E4 & Exploit de la carpeta test1 & 1 \\
+E5 & Exploit de la carpeta test2 & 1 \\
+\midrule
+ & \textbf{Total} & \textbf{10} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\section{Laboratorio previsto en el enunciado}
+Para exploiting se indican las máquinas Windows XP y Windows 2008 proporcionadas por el profesor y una máquina Kali creada por el alumno. Para malware se indica Windows 10 y la reutilización de Kali. El enunciado exige trabajar con las muestras en máquinas virtuales.
+
+\pendiente{documentar el entorno realmente utilizado, sus versiones, la configuración de red y las instantáneas de partida.}
+
+\section{Evidencias y condiciones de entrega}
+Para los tres crackmes se solicita la contraseña, una captura de la función analizada en el desensamblador y una breve explicación de su lógica. En Atenea se deben resolver todas las tareas del grupo \textit{Básica: ransomware}. Para el malware real en .NET se pide la clave de descifrado, una breve descripción de cómo se encontró y una demostración de que funciona.
+
+Los ejercicios de exploiting deben documentarse con los pasos realizados y sus capturas, con una extensión de \textbf{no más de tres páginas por ejercicio}. Cada uno dispone de un apartado independiente; al completarlo se revisará su extensión en el PDF final.
+
+La entrega se realizará en un archivo ZIP cuyo nombre siga el patrón indicado por el profesor:
+\begin{center}
+\small\texttt{TAREA\_DNI\_NOMBRE\_APELLIDO1\_APELLIDO2.zip}
+\end{center}
+La fecha de entrega no figura en el enunciado y queda pendiente de confirmar.

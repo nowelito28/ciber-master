@@ -1,0 +1,51 @@
+\chapter{Reversing}
+\label{sec:desarrollo}
+% R1--R5: reversing (5,5 puntos). E1--E5: exploiting (4,5 puntos).
+% Enunciados adaptados tipográficamente de tarea.pdf, pp. 3--4.
+
+Se asume que el archivo comprimido \texttt{Copia de Ejercicios.7z} contiene los ejercicios que se deben realizar en esta práctica:
+
+\begingroup
+\setstretch{1}
+\begin{lstlisting}[style=terminal,basicstyle=\ttfamily\scriptsize,aboveskip=2mm,belowskip=2mm]
+$ ls 'Copia de Ejercicios.7z'
+Copia de Ejercicios.7z
+$ 7zz x "Copia de Ejercicios.7z" -o"ejercicios-entrega"
+Enter password: psaneme
+Everything is Ok
+Folders: 1
+Files: 4
+Size: 187392
+Compressed: 76960
+$ ls ejercicios-entrega
+Ejercicios
+$ cd ejercicios-entrega/Ejercicios
+$ ls -l
+total 384
+-rwxr-xr-x@ 1 noelito staff 116736 7 may. 2025 CrackMe0.exe
+-rwxr-xr-x@ 1 noelito staff   8704 7 may. 2025 CrackMe1.exe
+-rwxr-xr-x@ 1 noelito staff   9216 7 may. 2025 CrackMe2.exe
+-rwxr-xr-x@ 1 noelito staff  52736 7 may. 2025 rasnom.danger2
+$ file CrackMe0.exe
+CrackMe0.exe: PE32 executable (console) Intel 80386, for MS Windows
+$ file CrackMe1.exe
+CrackMe1.exe: PE32+ executable (console) x86-64, for MS Windows
+$ file CrackMe2.exe
+CrackMe2.exe: PE32 executable (GUI) Intel 80386 Mono/.Net assembly, for MS Windows
+$ file rasnom.danger2
+rasnom.danger2: PE32+ executable (GUI) x86-64 Mono/.Net assembly, for MS Windows
+\end{lstlisting}
+\endgroup
+
+\input{secciones/ejercicios/01-crackme1}
+\input{secciones/ejercicios/02-crackme2}
+\input{secciones/ejercicios/03-crackme-dotnet}
+\input{secciones/ejercicios/04-ransomware-atenea}
+\input{secciones/ejercicios/05-malware-dotnet}
+\chapter{Exploting}
+\label{sec:exploting}
+\input{secciones/ejercicios/06-xp-metasploit}
+\input{secciones/ejercicios/07-w2008-nmap-metasploit}
+\input{secciones/ejercicios/08-masscan-nmap}
+\input{secciones/ejercicios/09-exploit-test1}
+\input{secciones/ejercicios/10-exploit-test2}

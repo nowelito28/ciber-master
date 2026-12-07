@@ -1,0 +1,18 @@
+% !TeX program = pdflatex
+% Punto de entrada. Compilar desde el directorio del proyecto.
+\documentclass[12pt,a4paper,oneside,openany]{book}
+
+\input{config/datos}
+\input{config/paquetes}
+\input{config/estilo}
+\input{config/comandos}
+\input{config/esquemas}
+
+\begin{document}
+\frontmatter
+\input{secciones/00-portada}
+\tableofcontents
+\clearpage
+\mainmatter
+\input{secciones/03-desarrollo}
+\end{document}

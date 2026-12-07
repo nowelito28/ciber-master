@@ -1,0 +1,11 @@
+% Estilos para futuros esquemas; no se incluyen diagramas de resolución.
+\tikzset{
+  proceso/.style={draw=Grafito,line width=0.6pt,rounded corners=1pt,
+    fill=GrisFondo,align=center,text width=30mm,minimum height=12mm,
+    inner sep=5pt,font=\sffamily\fontsize{9}{11}\selectfont},
+  dato/.style={proceso,fill=white},
+  decision/.style={diamond,aspect=1.6,draw=Grafito,fill=GrisFondo,
+    align=center,text width=18mm,inner sep=2pt,font=\sffamily\small},
+  flujo/.style={-{Latex[length=2mm,width=1.4mm]},line width=0.65pt,draw=Grafito},
+  etiqueta/.style={font=\sffamily\footnotesize,fill=white,align=center}
+}
