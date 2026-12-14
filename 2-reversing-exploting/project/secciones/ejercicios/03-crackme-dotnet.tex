@@ -1,6 +1,72 @@
 \section{Crackme en .NET (CrackMe2.exe)}
 \label{sec:r3}
 
-\noindent\textbf{Entrega requerida:} contraseña, captura de la función analizada en el desensamblador y breve explicación de su lógica.
+\begingroup
+\small\setstretch{1}
+\setlength{\parskip}{1pt}
+\setlength{\intextsep}{2pt}
+\captionsetup{font=footnotesize,skip=3pt}
+\graphicspath{{recursos/capturas/pregunta-3/}}
 
-% Escribir aquí la respuesta e incorporar las evidencias del ejercicio.
+\noindent\begin{minipage}[c]{.66\linewidth}
+\textbf{1. Ejecución de prueba.}
+Ejecuto \texttt{CrackMe2.exe} en Windows 10. Al pulsar «Verificar contraseña» con \texttt{prueba}, aparece «No no.... try again» como mensaje de error.
+\end{minipage}\hfill
+\begin{minipage}[c]{.315\linewidth}
+\centering
+\includegraphics[width=\linewidth]{image.png}
+\captionsetup{hypcap=false}\captionof{figure}{Prueba inicial.}
+\end{minipage}\par
+
+En \texttt{Form1} busco «Verificar contraseña» con \texttt{Ctrl+F}. En \texttt{InitializeComponent}, la línea 65 identifica el botón y la 67 enlaza \texttt{Click} con \texttt{button1\_Click}. Con \texttt{F12} salto al método.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.65\linewidth,trim=585 922 568 592,clip]{dnspy-verificar.jpg}
+\caption{Del texto visible en \texttt{button1.Text} al método asociado a \texttt{button1.Click}.}
+\end{figure}
+
+\noindent\textbf{2. Análisis del método.}
+MD5 es una función que genera una huella de 128 bits.
+El método calcula una huella para la entrada y otra para la clave esperada (nombre del usuario de Windows, texto decodificado y nombre del equipo en el que se ejecuta).
+Si ambas coinciden, \texttt{SequenceEqual} devuelve verdadero.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.71\linewidth,trim=585 684 56 246,clip]{dnspy-validacion.jpg}
+\caption{Construcción de la cadena esperada y comparación de los dos resúmenes MD5.}
+\end{figure}
+
+\noindent\textbf{3. Reconstrucción y comprobación.}
+Busqué la cadena utilizada para construir la clave esperada. Para ello, pulsé \texttt{F12} sobre \texttt{elem1} para ver su valor en \texttt{Form1}.
+\par{\centering\includegraphics[width=.69\linewidth,trim=575 1061 465 500,clip]{dnspy-constante.jpg}\par}
+\begin{list}{}{\setlength{\leftmargin}{.07\linewidth}\setlength{\rightmargin}{.07\linewidth}\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}}
+\item[] Se añade \texttt{==} y se decodifica Base64. \texttt{Encoding.UTF8.GetString(bytes)} interpreta los bytes como texto UTF-8. Se puede consultar \texttt{@string} con un punto de interrupción en la línea siguiente o reproducir ambos pasos en Kali:
+
+\begingroup
+\setbox0=\vbox\bgroup
+\begin{lstlisting}[style=terminal,language=bash,basicstyle=\ttfamily\footnotesize,aboveskip=5pt,belowskip=5pt,backgroundcolor=\color{black!4},frame=single,framesep=3pt,xleftmargin=4pt,xrightmargin=4pt]
+$ echo 'UEFTREFhZG1hbCEhMzQyLGxrYXNkYQ==' | base64 -d > elem1.bin
+$ python3 -c 'print(open("elem1.bin","rb").read().decode("utf-8"))'
+\end{lstlisting}
+\egroup\box0
+\endgroup
+\noindent Resultado de la decodificación: \texttt{PASDAadmal!!342,lkasda}.
+Ya se puede reconstruir la contraseña esperada:
+\end{list}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.86\linewidth]{image copy.png}
+\caption{Reconstrucción de la contraseña en CMD.}
+\end{figure}
+
+\noindent\begin{minipage}[c]{.66\linewidth}
+Introduciéndola finalmente en el campo de contraseña, aparece «Well done!!!» asumiendo que es la correcta.
+\end{minipage}\hfill
+\begin{minipage}[c]{.315\linewidth}
+\centering
+\includegraphics[width=\linewidth]{image copy 2.png}
+\captionsetup{hypcap=false}\captionof{figure}{Acierto.}
+\end{minipage}
+\endgroup

@@ -1,6 +1,72 @@
 \section{Crackme1 (CrackMe0.exe)}
 \label{sec:r1}
 
-\noindent\textbf{Entrega requerida:} contraseña, captura de la función analizada en el desensamblador y breve explicación de su lógica.
+\begingroup
+\small
+\setstretch{1.05}
+\setlength{\parskip}{4pt}
+\captionsetup{font=footnotesize,skip=3pt}
+\setlength{\intextsep}{6pt}
 
-% Escribir aquí la respuesta e incorporar las evidencias del ejercicio.
+\noindent\textbf{1. Ejecución inicial y búsqueda del mensaje.}
+Ejecuto \texttt{CrackMe0.exe} desde CMD en Windows 10 e introduzco una contraseña de prueba. El mensaje \textit{«Prueba otra vez!!!!»} permite buscar una cadena conocida en los registros del programa y llegar a la validación sin conocer previamente su dirección.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering\includegraphics[width=\linewidth]{recursos/capturas/pregunta-1/image copy 2.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering\includegraphics[width=\linewidth]{recursos/capturas/pregunta-1/image copy 3.png}
+\end{minipage}
+\caption{Petición de contraseña y respuesta a una entrada incorrecta.}
+\end{figure}
+
+En Kali, Ghidra identifica el fichero como PE x86 de 32 bits, \textit{little-endian}. En \texttt{Window > Defined Strings} localizo el mensaje de error en \texttt{0041c098} y lo abro en el \textit{Listing}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.52\linewidth]{recursos/capturas/pregunta-1/image copy 8.png}
+\caption{Localización de la cadena observada durante la ejecución.}
+\end{figure}
+
+\noindent\textbf{2. De la cadena a la función.}
+La referencia cruzada \texttt{XREF} del mensaje conduce al registro \texttt{0040108c}, dentro de \texttt{FUN\_00401040}. Allí, \texttt{PUSH} coloca la dirección del texto en la pila y \texttt{CALL} invoca la función que lo imprime. Recorriendo esa misma función hacia arriba se encuentran la lectura y la comparación.
+
+\begin{figure}[H]
+\centering
+% Recorte de presentación: conserva las cadenas y sus referencias; original intacto.
+\includegraphics[width=.93\linewidth,trim=90bp 120bp 15bp 215bp,clip]{recursos/capturas/pregunta-1/image copy 7.png}
+\caption{Cadenas y referencias: error en \texttt{0041c098}, éxito en \texttt{0041c060} y contraseña en \texttt{0041c048}.}
+\end{figure}
+
+\noindent\textbf{3. Lectura y comprobación de la contraseña.}
+La función localizada muestra el siguiente flujo, que relaciona la entrada del usuario con los dos mensajes anteriores:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{recursos/capturas/pregunta-1/image copy 5.png}
+\caption{Función de validación: preparación de la pila, lectura, comparación y bifurcación.}
+\end{figure}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \textbf{Pila y lectura.} \texttt{PUSH EBP; MOV EBP,ESP} establece el marco de pila; \texttt{SUB ESP,0x12c} reserva 300 bytes. \texttt{LEA EAX,[EBP-0x12c]} obtiene la dirección del búfer y \texttt{PUSH EAX} la pasa a \texttt{\_gets}, que guarda la entrada. \texttt{EBP} sirve de referencia y \texttt{ESP} apunta a la cima de la pila.
+\item \textbf{Comparación.} En \texttt{00401065} se apila la dirección \texttt{0041c048}; \texttt{LEA ECX,[EBP-0x12c]; PUSH ECX} añade la del búfer. \texttt{\_strcmp} compara ambas cadenas y devuelve el resultado en \texttt{EAX}; \texttt{ADD ESP,8} retira los dos argumentos.
+\item \textbf{Decisión.} \texttt{TEST EAX,EAX} actualiza los indicadores: si \texttt{EAX=0}, las cadenas coinciden y se muestra el éxito; si no, \texttt{JNZ 0040108c} salta al error. El cierre \texttt{XOR EAX,EAX; MOV ESP,EBP; POP EBP; RET} devuelve cero y restaura la pila.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.54\linewidth}
+\centering
+\includegraphics[width=\linewidth]{recursos/capturas/pregunta-1/image copy 6.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\linewidth}
+\footnotesize
+\textbf{4. Resultado y verificación.} El pseudocódigo confirma una comparación directa, sin cifrado. La contraseña es \texttt{THisISMyCheckIt2025==}.
+\par\medskip
+\includegraphics[width=\linewidth]{recursos/capturas/pregunta-1/image copy 4.png}
+\end{minipage}
+\caption{Pseudocódigo de apoyo y comprobación de la contraseña recuperada.}
+\end{figure}
+\endgroup
