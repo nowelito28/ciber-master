@@ -1,0 +1,49 @@
+\section{Ransomware en Atenea}
+\label{sec:r4}
+
+{\centering
+\includegraphics[width=.86\linewidth]{recursos/capturas/pregunta-4/01-ransomware-detection.png}\par}
+\smallskip
+\noindent Al buscar el MD5 del enunciado en VirusTotal, identifiqué que pertenece a la familia de \textit{ransomware} «GandCrab».
+Calculé el MD5 del nombre en minúsculas con \verb|echo -n 'gandcrab' |\texttt{\textbar{} md5sum} y envié el resultado a Atenea como \texttt{flag\{d4d07dbc129592db4c5ff26cf2c92012\}}.
+
+\medskip\begingroup\raggedright
+{\centering
+\includegraphics[width=.86\linewidth]{recursos/capturas/pregunta-4/02-locky.png}\par}\nopagebreak
+\smallskip
+\noindent Busqué en VirusTotal el MD5 de \texttt{info.zip} y el término \texttt{lukitus}, presente en las notas de rescate \texttt{lukitus.htm} y \texttt{lukitus.bmp}. La extensión \texttt{.lukitus} del archivo cifrado me permitió identificar «Locky» entre las familias detectadas.
+Calculé el MD5 con \verb!echo -n 'locky' | md5sum! y Atenea aceptó la respuesta \texttt{flag\{a270bb19c22d88bd2a4046f1c304db2c\}}.
+\par\endgroup
+
+\medskip\begingroup\raggedright
+{\centering
+\includegraphics[width=.86\linewidth]{recursos/capturas/pregunta-4/03-data-recovery.png}\par}\nopagebreak
+\smallskip
+\noindent Busqué las 14 familias del enunciado en el listado de \textit{decryption tools} de \textit{No More Ransom}. La única que no figuraba con ese nombre era «Eking».
+Calculé el MD5 con \verb!echo -n 'Eking' | md5sum! y Atenea aceptó la respuesta \texttt{flag\{bd2999c5dec144603c529b89781587b6\}}.
+\par\endgroup
+
+\medskip\begingroup\raggedright
+{\centering
+\includegraphics[width=.86\linewidth]{recursos/capturas/pregunta-4/04-data-recovery-2.png}\par}\nopagebreak
+\smallskip
+\noindent Consulté la documentación de Microsoft (\url{https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/vssadmin}) y comprobé que \texttt{vssadmin.exe} gestiona las instantáneas de volumen (\textit{Shadow Copies}) de Windows.
+Calculé el MD5 del nombre en minúsculas con \verb!echo -n 'vssadmin.exe' | md5sum! y Atenea aceptó la respuesta \texttt{flag\{059b49ac8c6e7c6cb804a6c70a86377f\}}.
+\par\endgroup
+
+\medskip\begingroup\raggedright
+{\centering
+\includegraphics[width=.86\linewidth]{recursos/capturas/pregunta-4/05-reto.png}\par}\nopagebreak
+\smallskip
+\noindent Identifiqué GandCrab por la nota de rescate de \texttt{info2.zip}.
+Descargué la herramienta de descifrado de Bitdefender desde \textit{No More Ransom} para este tipo de malware (\href{https://download.bitdefender.com/am/malware_removal/BDGandCrabDecryptTool.exe}{\texttt{BDGandCrabDecryptTool.exe}}) y, en Windows 10, seleccioné la carpeta del reto para descifrar el archivo con la clave con dicha herramienta.
+Al abrir \texttt{flag.txt} (archivo descifrado), leí \texttt{DontPayRansom!!!}. Calculé el MD5 del texto sin salto de línea con \verb+echo -n 'DontPayRansom!!!' | md5sum+ y Atenea aceptó la respuesta \texttt{flag\{2de5947546a61c62a6b056e99f2c6c85\}}.
+\par\endgroup
+
+\medskip\begingroup\raggedright
+{\centering
+\includegraphics[width=.78\linewidth]{recursos/capturas/pregunta-4/06-wannacry.png}\par}\nopagebreak
+\smallskip
+\noindent Busqué el MD5 de \texttt{wannacry.zip} en \href{https://any.run/report/dfc45e2b38be92959ef8198fb1463d89bbceb9d61c01792623af1bd7a22b6111/493aec11-e272-4ea9-bd68-f856d1780407/}{ANY.RUN} y localicé el dominio del \textit{kill switch} en \textit{Network activity → DNS requests}. Para comprobarlo sin ejecutar la muestra, usaría Ghidra en una VM de Kali Linux sin red, carpetas compartidas ni portapapeles compartido. Buscaría la URL en las cadenas del binario y seguiría sus referencias hasta comprobar si el programa termina cuando la conexión tiene éxito.
+Calculé el MD5 del dominio sin \texttt{http://} con \verb+echo -n 'www.ccncertnomorecryaadrtifaderesddferrrqdfwa.com' | md5sum+ y Atenea aceptó \texttt{flag\{78769a4b0c76cf449aa023a19df761ea\}}.
+\par\endgroup

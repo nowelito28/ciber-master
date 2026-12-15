@@ -1,10 +1,24 @@
 \section{Windows XP con Metasploit}
 \label{sec:e1}
 
-\begin{enunciado}{(0,5 puntos)}
-Explotar XP con Metasploit.
-\end{enunciado}
 
-\noindent\textbf{Extensión máxima:} tres páginas, incluyendo pasos y capturas.
+\begingroup
+\graphicspath{{recursos/capturas/pregunta-6/}}
+\newcommand{\evidenciaXP}[2][0.85]{\par\smallskip{\centering\includegraphics[width=#1\linewidth]{#2}\par}\smallskip}
 
-% Escribir aquí la respuesta e incorporar las evidencias del ejercicio.
+\noindent\textbf{1. Entorno de red y conectividad.} Desplegué la máquina víctima \textbf{Windows XP SP3} en UTM en modo \textit{Host-Only} (\texttt{192.168.128.2/24}, sin puerta de enlace) y la máquina atacante \textbf{Kali Linux} en VMware Fusion en modo \textit{NAT} (\texttt{172.16.255.128/24}). Desde Kali verifiqué conectividad ICMP hacia la víctima mediante \texttt{ping -c 4 192.168.128.2}.
+\par\smallskip{\centering\includegraphics[width=0.48\linewidth]{01-xp-ipconfig.png}\hfill\includegraphics[width=0.48\linewidth]{02-kali-ip.jpg}\par}\smallskip
+\evidenciaXP[0.62]{03-conectividad-smb.jpg}
+
+\noindent\textbf{2. Enumeración del servicio SMB.} Escaneé el puerto \texttt{445/tcp} con los scripts de vulnerabilidades SMB de \texttt{nmap} (\texttt{nmap -p 445 --script smb-vuln* 192.168.128.2}), confirmando que el puerto estaba abierto y que el sistema era potencialmente vulnerable a \texttt{MS08-067} (\textit{LIKELY VULNERABLE}) y a \texttt{MS17-010} (\textit{VULNERABLE}).
+\evidenciaXP[0.72]{06-nmap-smb-vuln.jpg}
+
+\noindent\textbf{3. Configuración del exploit y payload.} En cuanto a \texttt{metasploit}, en \texttt{msfconsole} seleccioné el módulo \texttt{exploit/windows/smb/ms08\_067\_netapi} con \texttt{RHOST 192.168.128.2} y \texttt{target 0} (\textit{Automatic Targeting}). Dado que Windows XP se encontraba en una red \textit{Host-Only} aislada sin ruta de vuelta hacia la red NAT de Kali, sustituí \texttt{reverse\_tcp} por \texttt{windows/meterpreter/bind\_tcp} para que Kali se conectase directamente al puerto \texttt{4444} abierto en la víctima.
+\evidenciaXP[0.72]{07-msf-bind-tcp-options.jpg}
+
+\noindent\textbf{4. Explotación y acceso Meterpreter.} El primer intento de ejecución falló con \texttt{STATUS\_ACCESS\_DENIED} sobre el pipe por defecto (\texttt{SRVSVC}).
+\evidenciaXP[0.85]{08-msf-access-denied.jpg}
+Cambié la opción \texttt{SMBPIPE} a \texttt{BROWSER} (\texttt{set SMBPIPE BROWSER}) y volví a lanzar \texttt{exploit}. El módulo detectó \textit{Windows XP SP3 Spanish (NX)}, abrió la sesión \textbf{Meterpreter} como el \texttt{payload} (\texttt{172.16.255.128:35345 -> 192.168.128.2:4444}) y permitió ejecutar comandos de post-explotación (como \texttt{pwd} y \texttt{ls}), ya que obtuvimos acceso a la terminal de la máquina objetivo con permisos de ejecución en \texttt{C:\textbackslash WINDOWS\textbackslash system32}.
+\evidenciaXP[0.78]{09-msf-meterpreter-session.jpg}
+
+\endgroup

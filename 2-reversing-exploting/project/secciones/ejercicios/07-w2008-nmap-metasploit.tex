@@ -1,10 +1,23 @@
 \section{Windows 2008: Nmap y Metasploit}
 \label{sec:e2}
 
-\begin{enunciado}{(1 punto)}
-Analizar 2008 con Nmap y explotar con el exploit adecuado de Metasploit.
-\end{enunciado}
+\begingroup
+\graphicspath{{recursos/capturas/pregunta-7/}}
+\newcommand{\evidenciaW}[2][0.85]{\par\smallskip{\centering\includegraphics[width=#1\linewidth]{#2}\par}\smallskip}
 
-\noindent\textbf{Extensión máxima:} tres páginas, incluyendo pasos y capturas.
+\noindent\textbf{1. Entorno de red y conectividad.} Desplegué la máquina víctima \textbf{Windows Server 2008 R2 Standard} en UTM en modo \textit{Host-Only} (\texttt{192.168.128.3/24}, sin puerta de enlace), desactivé el firewall de Windows (\texttt{netsh advfirewall set allprofiles state off}) y verifiqué conectividad ICMP desde \textbf{Kali Linux} (\texttt{172.16.255.128/24}) mediante \texttt{ping -c 4 192.168.128.3}.
+\par\smallskip{\centering\includegraphics[width=0.48\linewidth]{01-w2008-ipconfig.png}\hfill\includegraphics[width=0.48\linewidth]{02-w2008-firewall-off.png}\par}\smallskip
+\evidenciaW[0.62]{03-kali-ping.jpg}
 
-% Escribir aquí la respuesta e incorporar las evidencias del ejercicio.
+\noindent\textbf{2. Análisis con Nmap.} Ejecuté \texttt{nmap -sV --script smb-vuln* 192.168.128.3} para enumerar puertos, versiones y vulnerabilidades SMB en esa dirección IP. Nmap detectó los siguientes puertos como potencialmente vulnerables: \texttt{135/tcp}, \texttt{139/tcp}, \texttt{445/tcp} (\textit{Windows Server 2008 R2 - 2012 microsoft-ds}) y \texttt{49152-49157/tcp}, confirmando que el equipo era \textbf{VULNERABLE} a \texttt{MS17-010} (\textit{EternalBlue}, \texttt{CVE-2017-0143}).
+\evidenciaW[0.72]{04-nmap-w2008-vuln.jpg}
+
+\noindent\textbf{3. Configuración de Metasploit.} Después, comencé a configurar el entorno de Metasploit mediante \texttt{msfconsole}, donde seleccioné el módulo explotable detectado con nmap: \texttt{exploit/windows/smb/ms17\_010\_eternalblue}, con \texttt{RHOSTS 192.168.128.3} y \texttt{target 0} (\textit{Automatic Target}).
+Al igual que en el ejercicio anterior, utilicé el payload \texttt{windows/x64/meterpreter/bind\_tcp} para conectar directamente al puerto \texttt{4444} abierto en la víctima, y así no tener que depender de \texttt{LHOSTS}.
+\evidenciaW[0.72]{05-msf-eternalblue-options.jpg}
+
+\noindent\textbf{4. Explotación y acceso Meterpreter.} Validé la vulnerabilidad con \texttt{check} y lancé el payload con \texttt{exploit},
+completando así la sobrescritura de \textit{EternalBlue} (\texttt{-WIN-}), lograr abrir la sesión \textbf{Meterpreter} (\texttt{172.16.255.128:41697 -> 192.168.128.3:4444}) y poder ejecutar comandos en la terminal de la máquina desde \texttt{C:\textbackslash Windows\textbackslash system32}.
+\evidenciaW[0.76]{06-msf-eternalblue-win.jpg}
+
+\endgroup
