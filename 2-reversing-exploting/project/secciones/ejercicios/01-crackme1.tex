@@ -19,7 +19,6 @@ Ejecuto \texttt{CrackMe0.exe} desde CMD en Windows 10 e introduzco una contrase�
 \begin{minipage}[t]{0.49\linewidth}
 \centering\includegraphics[width=\linewidth]{recursos/capturas/pregunta-1/image copy 3.png}
 \end{minipage}
-\caption{Petición de contraseña y respuesta a una entrada incorrecta.}
 \end{figure}
 
 En Kali, Ghidra identifica el fichero como PE x86 de 32 bits, \textit{little-endian}. En \texttt{Window > Defined Strings} localizo el mensaje de error en \texttt{0041c098} y lo abro en el \textit{Listing}.
@@ -27,7 +26,6 @@ En Kali, Ghidra identifica el fichero como PE x86 de 32 bits, \textit{little-end
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.52\linewidth]{recursos/capturas/pregunta-1/image copy 8.png}
-\caption{Localización de la cadena observada durante la ejecución.}
 \end{figure}
 
 \noindent\textbf{2. De la cadena a la función.}
@@ -37,7 +35,6 @@ La referencia cruzada \texttt{XREF} del mensaje conduce al registro \texttt{0040
 \centering
 % Recorte de presentación: conserva las cadenas y sus referencias; original intacto.
 \includegraphics[width=.93\linewidth,trim=90bp 120bp 15bp 215bp,clip]{recursos/capturas/pregunta-1/image copy 7.png}
-\caption{Cadenas y referencias: error en \texttt{0041c098}, éxito en \texttt{0041c060} y contraseña en \texttt{0041c048}.}
 \end{figure}
 
 \noindent\textbf{3. Lectura y comprobación de la contraseña.}
@@ -46,7 +43,6 @@ La función localizada muestra el siguiente flujo, que relaciona la entrada del 
 \begin{figure}[H]
 \centering
 \includegraphics[width=.9\linewidth]{recursos/capturas/pregunta-1/image copy 5.png}
-\caption{Función de validación: preparación de la pila, lectura, comparación y bifurcación.}
 \end{figure}
 
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
@@ -67,6 +63,5 @@ La función localizada muestra el siguiente flujo, que relaciona la entrada del 
 \par\medskip
 \includegraphics[width=\linewidth]{recursos/capturas/pregunta-1/image copy 4.png}
 \end{minipage}
-\caption{Pseudocódigo de apoyo y comprobación de la contraseña recuperada.}
 \end{figure}
 \endgroup

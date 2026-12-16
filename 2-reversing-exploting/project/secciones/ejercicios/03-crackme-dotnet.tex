@@ -15,7 +15,6 @@ Ejecuto \texttt{CrackMe2.exe} en Windows 10. Al pulsar «Verificar contraseña»
 \begin{minipage}[c]{.315\linewidth}
 \centering
 \includegraphics[width=\linewidth]{image.png}
-\captionsetup{hypcap=false}\captionof{figure}{Prueba inicial.}
 \end{minipage}\par
 
 En \texttt{Form1} busco «Verificar contraseña» con \texttt{Ctrl+F}. En \texttt{InitializeComponent}, la línea 65 identifica el botón y la 67 enlaza \texttt{Click} con \texttt{button1\_Click}. Con \texttt{F12} salto al método.
@@ -23,7 +22,6 @@ En \texttt{Form1} busco «Verificar contraseña» con \texttt{Ctrl+F}. En \textt
 \begin{figure}[H]
 \centering
 \includegraphics[width=.65\linewidth,trim=585 922 568 592,clip]{dnspy-verificar.jpg}
-\caption{Del texto visible en \texttt{button1.Text} al método asociado a \texttt{button1.Click}.}
 \end{figure}
 
 \noindent\textbf{2. Análisis del método.}
@@ -34,7 +32,6 @@ Si ambas coinciden, \texttt{SequenceEqual} devuelve verdadero.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.71\linewidth,trim=585 684 56 246,clip]{dnspy-validacion.jpg}
-\caption{Construcción de la cadena esperada y comparación de los dos resúmenes MD5.}
 \end{figure}
 
 \noindent\textbf{3. Reconstrucción y comprobación.}
@@ -58,7 +55,6 @@ Ya se puede reconstruir la contraseña esperada:
 \begin{figure}[H]
 \centering
 \includegraphics[width=.86\linewidth]{image copy.png}
-\caption{Reconstrucción de la contraseña en CMD.}
 \end{figure}
 
 \noindent\begin{minipage}[c]{.66\linewidth}
@@ -67,6 +63,5 @@ Introduciéndola finalmente en el campo de contraseña, aparece «Well done!!!»
 \begin{minipage}[c]{.315\linewidth}
 \centering
 \includegraphics[width=\linewidth]{image copy 2.png}
-\captionsetup{hypcap=false}\captionof{figure}{Acierto.}
 \end{minipage}
 \endgroup

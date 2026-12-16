@@ -14,7 +14,6 @@ Al introducir una contraseña de prueba en Windows 10, el programa muestra «Pru
 \begin{figure}[H]
 \centering
 \includegraphics[width=.73\linewidth]{image.png}
-\caption{Respuesta del ejecutable original a una contraseña incorrecta.}
 \end{figure}
 
 En Kali, \texttt{file} identifica un PE de 64 bits. Las cadenas \texttt{UPX0}, \texttt{UPX1} y \texttt{UPX!} indican que el ejecutable está empaquetado.
@@ -24,7 +23,6 @@ Para analizar el código en Ghidra, genero una copia con \texttt{upx -d} y conse
 \centering
 \begin{minipage}{.49\linewidth}\includegraphics[width=\linewidth]{image copy 3.png}\end{minipage}\hfill
 \begin{minipage}{.49\linewidth}\includegraphics[width=\linewidth]{image copy 4.png}\end{minipage}
-\caption{Identificación de UPX y creación de \texttt{CrackMe1\_unpacked.exe}.}
 \end{figure}
 
 \noindent\textbf{2. Del mensaje de error a la validación.}
@@ -36,7 +34,6 @@ A ese bloque llegan 25 saltos condicionales. Al seguir el primero, localizo las 
 \centering
 \includegraphics[width=.87\linewidth]{image copy 5.png}\par\smallskip
 \includegraphics[width=\linewidth,trim=25bp 214bp 70bp 202bp,clip]{image copy 6.png}
-\caption{Referencia al texto de error y 25 saltos al bloque que lo muestra.}
 \end{figure}
 
 \noindent\textbf{3. Lectura y comparación por posiciones.}
@@ -45,7 +42,6 @@ A ese bloque llegan 25 saltos condicionales. Al seguir el primero, localizo las 
 \begin{figure}[H]
 \centering
 \includegraphics[width=.94\linewidth,trim=134bp 62bp 192bp 400bp,clip]{image copy 7.png}
-\caption{Lectura de la entrada y comprobación del carácter de índice 6.}
 \end{figure}
 
 \noindent\texttt{MOV} inicializa \texttt{EAX} a 1 e \texttt{IMUL} lo multiplica por 6 para obtener el índice en \texttt{RAX}. \texttt{MOVSX} lee ese byte del búfer y \texttt{CMP} lo compara con \texttt{0x7A} («z»).
@@ -58,7 +54,6 @@ En el pseudocódigo, \texttt{gets(\&local\_148)} marca el inicio del búfer. El 
 \centering
 \begin{minipage}{.42\linewidth}\includegraphics[width=\linewidth]{image copy 10.png}\end{minipage}\hfill
 \begin{minipage}{.53\linewidth}\includegraphics[width=\linewidth]{image copy 11.png}\end{minipage}
-\caption{Función \texttt{FUN\_1400010e0} completa, con la lectura de la entrada y las 25 comparaciones.}
 \end{figure}
 
 Para recuperar el orden, resto a \texttt{0x148} el sufijo hexadecimal de cada variable. Así, \texttt{cStack\_142} ocupa el índice \texttt{0x148 - 0x142 = 6}, en concordancia con el ensamblador.
@@ -67,6 +62,5 @@ Ordenando los caracteres desde \texttt{local\_148} hasta \texttt{cStack\_130} ob
 \begin{figure}[H]
 \centering
 \includegraphics[width=.74\linewidth]{image copy.png}
-\caption{El ejecutable original acepta la contraseña reconstruida.}
 \end{figure}
 \endgroup

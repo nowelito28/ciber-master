@@ -1,10 +1,39 @@
 \section{Masscan y Nmap}
 \label{sec:e3}
 
-\begin{enunciado}{(1 punto)}
-Analizar con Masscan todos los rangos de IP de España en búsqueda de máquinas con el puerto 445 abierto. Emplear una máquina de DigitalOcean u otro proveedor cloud. De las máquinas encontradas con el puerto 445 abierto, lanzar Nmap para detectar si son vulnerables a EternalBlue.\par Enlaces del enunciado: \url{https://m.do.co/c/b4b63d4cdf87} y \url{https://www.nirsoft.net/countryip/es.html}.
-\end{enunciado}
+\begingroup
+\graphicspath{{recursos/capturas/pregunta-8/}}
+\newcommand{\parCapturasM}[2]{\par\smallskip{\centering\includegraphics[width=0.48\linewidth]{#1}\hfill\includegraphics[width=0.48\linewidth]{#2}\par}\smallskip}
 
-\noindent\textbf{Extensión máxima:} tres páginas, incluyendo pasos y capturas.
+\noindent\textbf{1. Despliegue de la máquina en la nube.} Creé un \textit{Droplet} en \textbf{DigitalOcean} (\textit{Ubuntu 24.04 LTS x64}, 1 vCPU / 512 MB RAM, región \texttt{AMS3}) con IP pública \texttt{165.22.206.231} y me conecté desde mi Mac mediante SSH.
+\par\smallskip{\centering\includegraphics[width=0.52\linewidth]{01-droplet-do.jpg}\par}\smallskip
+\begin{lstlisting}[style=terminal,language=bash,basicstyle=\ttfamily\footnotesize,aboveskip=4pt,belowskip=4pt,backgroundcolor=\color{black!4},frame=single,framesep=3pt]
+$ ssh -i ~/.ssh/id_ed25519 root@165.22.206.231
+Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 6.8.0-149-generic x86_64)
+  IPv4 address for eth0: 165.22.206.231
+root@ubuntu-s-1vcpu-512mb-10gb-ams3:~#
+\end{lstlisting}
 
-% Escribir aquí la respuesta e incorporar las evidencias del ejercicio.
+\noindent\textbf{2. Instalación de herramientas y descarga de rangos de España.} Actualicé los repositorios e instalé \texttt{masscan} y \texttt{nmap}. Después, descargué la lista de bloques IP asignados a España desde \textit{NirSoft} (\texttt{es.csv}) y extraje las dos primeras columnas en formato \texttt{IP\_inicio-IP\_fin} para obtener los rangos completos (\texttt{29.327.360} direcciones IP).
+\begin{lstlisting}[style=terminal,language=bash,basicstyle=\ttfamily\footnotesize,aboveskip=4pt,belowskip=4pt,backgroundcolor=\color{black!4},frame=single,framesep=3pt]
+sudo apt update && sudo apt install -y masscan nmap
+curl -s https://www.nirsoft.net/countryip/es.csv | awk -F',' '/^[0-9]+\./ {print $1"-"$2}' > es_ips.txt
+\end{lstlisting}
+
+\noindent\textbf{3. Escaneo masivo del puerto 445 con Masscan.} Ejecuté \texttt{masscan} sobre todos los rangos españoles buscando el puerto TCP \texttt{445} (SMB) a \texttt{100.000} paquetes por segundo y guardando la salida en formato \textit{greppable} (\texttt{-oG}).
+\begin{lstlisting}[style=terminal,language=bash,basicstyle=\ttfamily\footnotesize,aboveskip=4pt,belowskip=4pt,backgroundcolor=\color{black!4},frame=single,framesep=3pt]
+masscan -p445 -iL es_ips.txt --rate 100000 -oG masscan_445.txt
+\end{lstlisting}
+\par\smallskip{\centering\includegraphics[width=0.72\linewidth]{03-masscan-progreso.jpg}\par}\smallskip
+
+\noindent\textbf{4. Filtrado y detección de EternalBlue con Nmap.} Una vez finalizada la captura, extraje las \texttt{7.291} IPs únicas con el puerto \texttt{445} abierto (cuarta columna de la salida \textit{greppable} de \texttt{masscan}) y lancé el script \texttt{smb-vuln-ms17-010} de \texttt{nmap} de forma pasiva (solo detección, sin explotación), filtrando únicamente los equipos vulnerables.
+\begin{lstlisting}[style=terminal,language=bash,basicstyle=\ttfamily\footnotesize,aboveskip=4pt,belowskip=4pt,backgroundcolor=\color{black!4},frame=single,framesep=3pt]
+grep "445/open" masscan_445.txt | awk '{print $4}' | sort -u > ips_445.txt
+wc -l ips_445.txt   # 7291 ips_445.txt
+nmap -Pn -n -T4 --open --min-parallelism 100 --host-timeout 10s -p 445 --script smb-vuln-ms17-010 -iL ips_445.txt -oN nmap_eternalblue.txt >/dev/null
+grep -B 8 -A 5 "VULNERABLE" nmap_eternalblue.txt
+\end{lstlisting}
+\noindent El análisis identificó un equipo con \texttt{445/tcp open} vulnerable a \texttt{MS17-010} (\texttt{CVE-2017-0143}, riesgo \textit{HIGH}):
+\par\smallskip{\centering\includegraphics[width=0.78\linewidth]{04-nmap-eternalblue.jpg}\par}\smallskip
+
+\endgroup
